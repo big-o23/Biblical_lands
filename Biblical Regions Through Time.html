@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblical Regions Through Time</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/amcharts5/5.20.8/geodata/worldLow.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f1e7;--ink:#2b2418;--muted:#6b604d;--card:#fffaf0;--line:#d9ccb2;--sea:#a9c9d8;--land:#eadfc2;--accent:#8a4b1f;--halo:#fffaf0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1812;--ink:#efe6d2;--muted:#b3a68b;--card:#25211a;--line:#4a4130;--sea:#1f3a49;--land:#3a3322;--accent:#e0a465;--halo:#25211a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1812;--ink:#efe6d2;--muted:#b3a68b;--card:#25211a;--line:#4a4130;--sea:#1f3a49;--land:#3a3322;--accent:#e0a465;--halo:#25211a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.map{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+svg{display:block;width:100%;height:auto}
+.sea{fill:var(--sea);stroke:#5f8ea5;stroke-width:1;vector-effect:non-scaling-stroke}.land{fill:var(--land)}
+.era{opacity:0;transition:opacity .5s;pointer-events:none}.era.on{opacity:1}
+.era path{stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lb{font-family:Georgia,serif;font-weight:bold;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:calc(var(--fs)*.3);font-size:var(--fs)}
+.city{fill:var(--ink)}.cl{font-family:Georgia,serif;font-style:italic;fill:var(--muted);paint-order:stroke;stroke:var(--halo);stroke-width:calc(var(--fs)*.3);font-size:var(--fs)}
+.seaR{fill:var(--sea)}.coast{fill:#6f93a3;stroke:#6f93a3;stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}.landR{fill:var(--land);stroke:var(--land);stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.trp{stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}.water{fill:var(--sea);stroke:#6f93a3;stroke-width:1;vector-effect:non-scaling-stroke}svg.tr #eras{opacity:.18}svg.tr #labels{display:none}
+.zb{position:absolute;top:10px;right:10px;font-size:.85rem;padding:6px 10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.yr{font-size:2rem;font-weight:bold;color:var(--accent);line-height:1.1}
+.ttl{font-size:1.15rem;margin:2px 0 6px}
+.ctlwrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 6px;margin-top:14px}.ctl{display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+button{font:inherit;background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.ticks{position:relative;height:1.4em;font-size:.75rem;color:var(--muted);margin:4px 54px 0}.ticks span{position:absolute;white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:.92rem}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:2px solid}
+.note{color:var(--muted);font-size:.8rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Biblical Regions Through Time</h1>
+<p class="sub">Slide from the patriarchs to the Arab conquest to see kingdoms and empires grow and shrink.</p>
+<div class="map">
+<button class="zb" id="zb">Zoom to Holy Land</button>
+<button class="zb" id="zt" style="top:46px;display:none"></button>
+<svg id="svg" viewBox="0 0 800 480" role="img" aria-label="Map of the biblical world" style="--fs:11px">
+<rect x="-400" y="-400" width="1600" height="1300" class="land"/>
+<path id="med" class="sea" d="M0,66 L29,58 57,46 80,62 104,92 133,110 150,140 159,160 165,168 180,150 196,123 145,80 123,59 106,36 123,23 145,53 175,80 203,98 217,134 232,160 246,187 261,187 275,160 261,125 270,108 304,110 312,121 309,142 322,178 341,183 370,191 398,193 420,185 441,183 452,185 449,205 443,233 435,253 428,276 406,283 395,282 377,276 361,282 319,280 290,275 232,249 217,258 203,297 189,293 145,260 119,251 80,231 87,178 44,178 0,182Z"/>
+<path class="sea" d="M338,103 C360,80 420,70 470,85 C520,95 525,70 500,45 C450,15 380,20 345,45 C325,62 325,85 338,103Z"/>
+<path class="sea" d="M640,0 L700,0 C710,40 700,100 690,140 C680,170 650,175 640,150 C630,100 630,50 640,0Z"/>
+<path class="sea" d="M628,298 L655,305 L680,325 L712,342 L740,350 L752,372 L735,380 L705,372 L675,358 L650,340 L632,318Z"/>
+<path class="sea" d="M395,302 L405,300 L420,340 L460,410 L490,480 L460,480 L440,440 L400,370 L388,330Z"/>
+<g id="eras"></g><g id="labels"></g><g id="cities"></g>
+</svg>
+</div>
+<div class="ctlwrap">
+<div class="ctl"><button id="prev" aria-label="Previous era">&larr;</button><input type="range" id="sl" min="0" value="0" aria-label="Time period"><button id="next" aria-label="Next era">&rarr;</button></div>
+<div class="ticks" id="ticks"></div>
+</div>
+<div class="panel">
+<div class="yr" id="yr"></div><div class="ttl" id="ttl"></div><div id="desc"></div>
+<ul class="leg" id="leg"></ul>
+
+
+</div>
+<p class="note">Coastlines are real geography (amCharts geodata); the colored borders are simplified approximations of the general extents shown in historical atlases; ancient frontiers were often fluid and disputed. Use “Zoom to Holy Land” to see the Jewish regions in detail.</p>
+</main>
+<script>
+var C={e:"#b5483a",g:"#d9a441",r:"#7b3fa0",i:"#2f6fb5",j:"#17897a",p:"#c9712e",t:"#7fb0e0",b:"#a0307a",k:"#8a8478",a:"#3f8f4a",h:"#9a6b3a",f:"#8e9a2b",d:"#6a5acd",q:"#8a4fb0",m:"#5f7a3a",x:"#4b5fa8"};
+var WE="5,47 13,47.6 19,45.5 19,42 20,38 20,30 15,30 5,30",EE="19,45.5 21,47 28,45 28,41.5 35,42 38,41 38,38 40.5,36.5 40,34.5 38,32 36,29 34.5,27.5 33,24 25,22 20,30 20,38 19,42",SAS="44,38 46,40 55,40 60,37 60,26 54,25.5 48,29.5 46,34 44,37";
+var EG="29.5,31.2 34.3,31.3 34.9,29.5 34,27.8 33,25 32.8,22.5 30.5,22.5 29.2,26 29.2,29.5";
+var R30="5,47 13,47.6 21,46 28,44 28,41.5 35,42 38,41 38,38 40.5,36.5 40,34.5 38,32 36,29 34.5,27.5 33,24 25,22 24,30 15,30 5,30";
+var R117="5,47 13,47.6 21,47.5 28,45.5 28,41.5 35,42 41,41.2 45,39 46,34 47.5,30.5 43,29 36,28.5 34.5,27.5 33,24 25,22 24,30 15,30 5,30";
+var JU="34.4,31.3 34.8,32.6 35.3,33.1 35.7,33.3 36.0,32.5 35.6,31.2 35.1,30.8";
+var PHO="35.0,34.6 35.9,34.6 36.0,33.3 35.1,33.1",ARM="35.9,34.3 38,34 38,32.9 36.5,32.6 36,33.2",TJ="35.55,32.8 36.3,32.3 36.1,31.3 35.7,30.9 35.55,31.6",ED="35.2,30.9 35.9,30.8 36.0,30.0 35.4,29.6 34.9,30.0",PLS="34.2,31.9 34.9,31.9 34.9,31.4 34.5,31.3 34.2,31.5",EGN="29.5,31.2 34.3,31.3 35.3,33.5 36.3,36 38,36.4 37,32.5 34.5,29.5 33,26 32.5,22.5 30.5,22.5 30,26",PTOL="24.5,32 34.3,31.3 34.9,29.5 33,24 32.8,22.5 30.5,22.5 24.5,25",R63="5,43.3 7,44.2 13.5,46 21,45 28,44 28,41.5 35,42 38,41 38,37.5 36.6,36.6 36.3,34 35.2,33.2 34.6,31.4 33,31 24.5,32 24,30 12,30 5,34";
+var E=[
+{y:"c. 1400 BC",t:"Patriarchs, Exodus & Conquest",d:"Egypt’s New Kingdom is at its height and rules Canaan, a patchwork of city-states, as far as the Euphrates. Israel’s tribes emerge in the highlands over the following centuries.",
+ s:[["38,37 43,38 46,35 48,31 46,30.5 44,31 40,34","e","Mitanni / Babylonia"],[EG.replace("","")+"","g",""],["29.5,31.2 34.3,31.3 35.3,33.5 36.3,36 38,36.4 37,32.5 34.5,29.5 33,26 32.5,22.5 30.5,22.5 30,26","g","Egypt (New Kingdom empire)"],["34.3,31.3 35.1,33.6 35.9,33.2 35.6,31.5 35.2,30.7 34.5,31","i","Canaan"]]},
+{y:"c. 1250 BC",t:"Egypt, the Hittites & the Exodus",d:"Two superpowers meet: Egypt under Ramesses II and the Hittite Empire in Anatolia and Syria. Many scholars place the Exodus and Israel’s entry into Canaan around this time, while Edom, Moab and Ammon form east of the Jordan.",
+ s:[["29,39 32,41 35,41.5 38,41 40,40 39,37 37,36.3 34,36.5 30,37","h","Hittite Empire"],[EGN,"g","Egypt (Ramesses II)"],[TJ,"t","Moab & Ammon"],[ED,"t","Edom"],["35.0,32.9 35.5,32.5 35.5,31.5 35.1,31.4 34.9,32.2","i","Israelite tribes"]]},
+{y:"c. 1200 BC",t:"The Judges & the Sea Peoples",d:"Bronze Age empires collapse. Egypt withdraws from Canaan, the Hittites vanish, and the Philistines, one of the Sea Peoples, settle the southern coast. Israel’s tribes hold the hill country under the judges.",
+ s:[[EG,"g","Egypt (withdrawn)"],[PHO,"q","Phoenician cities"],[PLS,"f","Philistines"],[TJ,"t","Moab & Ammon"],[ED,"t","Edom"],["34.9,33.2 35.6,33.2 35.7,32.2 35.6,31.5 35.1,31.3 34.9,32.3","i","Israelite tribes"]]},
+{y:"c. 1050 BC",t:"Saul & the Philistine Threat",d:"Under pressure from the Philistines, the tribes unite under Saul, Israel’s first king, who rules the central highlands and Gilead from Gibeah.",
+ s:[[EG,"g","Egypt (weak)"],[PHO,"q","Phoenicia"],[PLS,"f","Philistines"],[TJ,"t","Moab & Ammon"],[ED,"t","Edom"],["34.9,33.0 35.6,33.0 36.0,32.0 35.7,31.4 35.1,31.4 34.9,32.2","i","Kingdom of Saul"]]},
+{y:"c. 1000 BC",t:"United Kingdom of Israel",d:"Under David and Solomon, Israel reaches its greatest Old Testament extent, with tributary states beyond its core. Egypt and Assyria are both weak.",
+ s:[["41,37 43.5,37.5 44,35.5 42,34.5 40.5,35.5","e","Assyria (weak)"],[PHO,"q","Phoenicia"],[EG,"g","Egypt (weak)"],["34.2,31.2 35.5,33.8 36.5,35 38.5,34.5 38.5,31.5 36.5,29.8 34.9,29.5","t","Tributary states"],["34.2,31.4 34.8,32.6 35.4,33.1 35.7,33.3 36.5,32.7 36.4,31.5 35.6,29.5 34.9,29.6 34.3,31.2","i","United Kingdom of Israel"]]},
+{y:"c. 900 BC",t:"The Divided Kingdom",d:"After Solomon the nation splits: Israel in the north (capital Samaria) and the smaller Judah in the south (Jerusalem).",
+ s:[["40,37 44,37.5 45,35 43,34 40.5,35","e","Assyria (rising)"],[PHO,"q","Phoenicia"],[ARM,"d","Aram-Damascus"],[EG,"g","Egypt"],["34.6,32.2 34.9,32.7 35.4,33.2 35.7,33.3 36.5,32.8 36,32 35.5,31.9 35.15,31.9 34.9,32","i","Kingdom of Israel"],["34.5,31.7 35.15,31.9 35.6,31.6 35.45,31 35,30.3 34.4,31","j","Kingdom of Judah"]]},
+{y:"c. 850 BC",t:"Omri, Ahab & Assyria Returns",d:"Israel flourishes under the Omride dynasty from its capital at Samaria, while Judah is smaller. Aram-Damascus is Israel’s rival, and Assyria under Shalmaneser III marches west, meeting a coalition at Qarqar in 853 BC.",
+ s:[["40,37 44,37.5 45,35 43,34 40.5,35","e","Assyria (Shalmaneser III)"],[EG,"g","Egypt"],[PHO,"q","Phoenicia"],[ARM,"d","Aram-Damascus"],[PLS,"f","Philistine cities"],[TJ,"t","Moab (Israelite vassal)"],[ED,"t",""],["34.6,32.2 34.9,32.7 35.4,33.2 35.7,33.3 36.6,32.9 36.7,32.0 36.0,31.8 35.5,31.9 35.15,31.9 34.9,32","i","Kingdom of Israel"],["34.5,31.7 35.15,31.9 35.6,31.6 35.45,31 35,30.3 34.4,31","j","Kingdom of Judah"]]},
+{y:"c. 800 BC",t:"Jeroboam II & Uzziah",d:"With Assyria and Aram both weak, Israel under Jeroboam II and Judah under Uzziah expand to nearly the size of Solomon’s realm, the last time the two kingdoms prosper together.",
+ s:[["41,37 43.5,37.5 44,35.5 42,34.5 40.5,35.5","e","Assyria (weak)"],[EG,"g","Egypt"],[PHO,"q","Phoenicia"],[ARM,"d","Aram (weakened)"],["34.6,32.2 34.8,32.8 35.4,33.4 35.9,33.6 36.6,33.0 36.7,31.9 35.9,31.7 35.2,31.9","i","Kingdom of Israel"],["34.5,31.7 35.15,31.9 35.7,31.6 35.5,30.8 35.0,29.6 34.4,30.8","j","Kingdom of Judah"]]},
+{y:"c. 700 BC",t:"Assyrian Empire",d:"Assyria conquers Israel in 722 BC and deports its people. Judah survives as a shrunken vassal while Assyria presses toward Egypt.",
+ s:[["34,31.5 35.3,33.5 35.7,36.5 36,38 43,39 47,36 48,31 44,30.5 37,32 35,31.4","e","Assyrian Empire"],[EG,"g","Egypt"],["34.8,31.6 35.15,31.85 35.55,31.6 35.4,31.1 35,31","j","Judah (Assyrian vassal)"]]},
+{y:"c. 609 BC",t:"Josiah, Egypt & the Rise of Babylon",d:"Assyria collapses (Nineveh falls in 612 BC). King Josiah of Judah is killed at Megiddo in 609 BC opposing Egypt, which briefly seizes the Levant before Babylon defeats it at Carchemish in 605.",
+ s:[["42,39 45,40 52,40 55,37 52,33 48,33 44,36","m","Medes"],["40,36 43,37.5 47,34 48,31 44,30.5 41,32.5","e","Babylon (rising)"],[EGN,"g","Egypt (Necho II)"],["34.8,31.6 35.15,31.85 35.55,31.6 35.4,31.1 35,31","j","Judah (Josiah)"]]},
+{y:"586 BC",t:"Babylonian Exile",d:"Babylon overthrows Assyria, destroys Jerusalem and the Temple in 586 BC, and carries Judah’s leaders into exile.",
+ s:[["35,31.3 35.3,33.5 35.7,36.5 36.5,37.5 43,38.5 46,35 48,31 44,30.5 37,32","e","Neo-Babylonian Empire"],[EG,"g","Egypt"]]},
+{y:"539 BC",t:"Cyrus & the Return from Exile",d:"Cyrus the Great takes Babylon and decrees that Jewish exiles may return to rebuild the Temple. Persia now rules from Anatolia to the Indus, while Egypt is still independent.",
+ s:[["26.2,39.5 28,41 35,42 41,41.5 47,43 55,40 60,37 60,26 54,25.5 48,29.5 44,28.5 36,29 34,31.3 36,35 34.5,37 30,36.5 27.5,37","e","Persian Empire (Cyrus)"],[EG,"g","Egypt (independent)"],["35,31.75 35.3,31.9 35.5,31.7 35.4,31.3 35.05,31.3","j","Yehud (exiles return)"]]},
+{y:"c. 500 BC",t:"Persian Period & Return",d:"Persia rules from Anatolia to Egypt. Cyrus lets exiles return, Judah becomes the small province of Yehud, and the Second Temple is rebuilt. Rome is a young Republic.",
+ s:[["26.2,39.5 28,41 35,42 41,41.5 47,43 55,40 60,37 60,26 54,25.5 48,29.5 44,28.5 36,28.5 33.5,24 33,22.5 30.5,22.5 29.5,31.2 34,31.3 36,35 34.5,37 30,36.5 27.5,37","e","Persian Empire (incl. Egypt)"],["11.5,42.4 13,42.4 13.5,41.4 12.4,41 11.3,41.7","r","Rome (new Republic)"],["35,31.75 35.3,31.9 35.5,31.7 35.4,31.3 35.05,31.3","j","Yehud (Persian province)"]]},
+{y:"332 BC",t:"Alexander the Great",d:"Alexander conquers Persia, taking the Levant and Egypt in 332 BC and reaching the Indus by 326. After he dies in 323 BC his generals divide the empire. Jerusalem submits without a fight.",
+ s:[["21,41 24,42 28,41.5 35,42 41,41.5 47,43 55,40 60,37 60,26 54,25.5 48,29.5 44,28.5 36,28.5 33.5,24 33,22.5 30.5,22.5 24.5,25 24.5,31 21,38","x","Alexander’s Empire"],["11,43.5 13.5,43 14.5,41.5 13,40.8 11.5,41.5","r","Rome (Latium)"],["35,31.75 35.3,31.9 35.5,31.7 35.4,31.3 35.05,31.3","j","Judea"]]},
+{y:"c. 200 BC",t:"Ptolemies, Seleucids & Rome vs. Carthage",d:"Alexander’s successors split the east. The Ptolemies of Egypt rule Judea for a century until the Seleucids win it at Panium around 200 BC. In the west, Rome has beaten Carthage in the Second Punic War.",
+ s:[["26,39.5 28,41 35,42 41,41.5 47,43 55,40 62,37 60,30 54,26 48,29.5 44,28.5 38,31 34.8,31.3 35.4,33.6 36,36 34,37 30,36.7 27.5,36.8","e","Seleucid Empire"],[PTOL,"g","Ptolemaic Egypt"],["8,37 11.5,37.2 11.5,34 8.5,34","k","Carthage"],["7,44.2 13.5,46 17,41.5 18.5,40.2 16.5,37.8 12,38.3 12.2,41.5 9,44.2","r","Roman Republic"],["34.8,31.8 35.3,32 35.7,31.7 35.5,31.2 35,31.2","j","Judea (Seleucid rule)"]]},
+{y:"c. 160 BC",t:"Maccabean Revolt",d:"After Alexander’s conquests the Seleucids rule Syria and Judea while the Ptolemies hold Egypt. The Maccabees rebel, and Rome grows in the west.",
+ s:[["27,38 30,39.8 36,38.2 41,41 46,39 51,36 51,31 48,30 44,30.5 38,31 34.8,31.3 35.6,34 36,36.5 34,37 30,37","e","Seleucid Empire"],["24.5,32 34.3,31.3 34.9,29.5 33,24 32.8,22.5 30.5,22.5 24.5,25","g","Ptolemaic Egypt"],["7,44.2 13.5,46 17,41.5 18.5,40.2 16.5,37.8 12,38.3 12.2,41.5 9,44.2","r","Roman Republic"],["34.8,31.8 35.3,32 35.7,31.7 35.5,31.2 35,31.2","j","Judea (Maccabees)"]]},
+{y:"c. 100 BC",t:"Hasmonean Kingdom",d:"The Hasmoneans expand Jewish territory to its largest since Solomon, taking Galilee, Samaria, Idumea and the coast. Rome now dominates Italy, Greece, Asia and North Africa.",
+ s:[["44,38 48,40 55,38 60,36 60,28 54,26 49,30 45,33","p","Parthia"],["35.5,36.7 37.5,35 36,33.3 35.2,34.5","e","Seleucid remnant"],["24.5,32 34.3,31.3 34.9,29.5 33,24 32.8,22.5 30.5,22.5 24.5,25","g","Ptolemaic Egypt"],["5,43.3 7,44.2 13.5,46 21,43.5 26,41.5 30,40 30,37 27.5,36.6 22,36.4 17,37.5 12,37.5 11,33.5 5,34.5","r","Roman Republic"],["34.2,31.4 34.8,32.7 35.3,33.1 35.7,33.3 36.6,32.9 36.5,31.3 35.7,30.4 34.8,30.7","i","Hasmonean Kingdom"]]},
+{y:"63 BC",t:"Pompey Takes Jerusalem",d:"Rome annexes Syria and Pompey captures Jerusalem, ending Hasmonean independence. Judea becomes a Roman client state under the high priest Hyrcanus II.",
+ s:[["44,38 48,40 55,38 60,36 60,28 54,26 49,30 45,33","p","Parthia"],[PTOL,"g","Ptolemaic Egypt"],[R63,"r","Roman Republic"],["34.6,31.4 35.2,32.1 35.7,31.8 35.6,31 35,31","j","Judea (Roman client)"]]},
+{y:"37 BC",t:"Herod the Great",d:"Rome installs Herod as king. He rebuilds the Temple in Jerusalem and founds Caesarea, ruling a large client kingdom. Jesus is born near the end of his reign.",
+ s:[["44,38 48,40 55,38 60,36 60,28 54,26 49,30 45,33","p","Parthia"],[PTOL,"g","Egypt (Cleopatra)"],[R63,"r","Roman Republic"],["34.3,31.3 34.8,32.6 35.3,33.1 35.7,33.4 36.8,33.1 37,32.2 36.3,31.1 35.7,30.4 34.9,30.8","i","Herod’s Kingdom"]]},
+{y:"4 BC",t:"Herod’s Kingdom Divided",d:"After Herod dies, Rome divides his kingdom among his sons: Archelaus (Judea, Samaria, Idumea), Antipas (Galilee and Perea) and Philip (the north-east). Archelaus is removed in AD 6 and Judea becomes a Roman province.",
+ s:[["41,41 46,40 55,39 60,37 60,27 54,26 48,30 47,33 45,36","p","Parthian Empire"],[R30,"r","Roman Empire"],["34.4,31.3 34.8,32.5 35.4,32.6 35.6,31.4 35.2,30.8","j","Archelaus: Judea & Samaria"],["34.8,32.6 35.3,33.1 35.7,33.3 35.9,32.6 35.4,32.55","i","Antipas: Galilee"],["35.7,33.3 36.8,33.1 36.9,32.4 36,32.6","t","Philip’s tetrarchy"]]},
+{y:"AD 30",t:"New Testament: Roman Judea",d:"Rome rules the whole Mediterranean world, including Egypt. Judea and Samaria are under a Roman governor, with Galilee and the north-east in Herodian hands. This is the world of Jesus and the early church.",
+ s:[["41,41 46,40 55,39 60,37 60,27 54,26 48,30 47,33 45,36","p","Parthian Empire"],[R30,"r","Roman Empire"],[JU,"j","Judea, Samaria & Galilee"],["35.7,33.3 36.7,33.2 36.8,32.4 36,32.6","t","Herodian tetrarchies"]]},
+{y:"AD 70",t:"Destruction of the Temple",d:"After the Jewish revolt, Rome destroys Jerusalem and the Temple. Judea becomes a fully Roman province.",
+ s:[["41,41 46,40 55,39 60,37 60,27 54,26 48,30 47,33 45,36","p","Parthian Empire"],[R30,"r","Roman Empire"],["34.4,31.3 34.8,32.6 35.3,33 35.9,32.6 35.6,31.2 35.1,30.8","j","Roman province of Judea"]]},
+{y:"AD 117",t:"Roman Empire at its Peak",d:"Under Trajan the empire reaches its greatest extent, briefly reaching the Persian Gulf. After the Bar Kokhba revolt (AD 132–135), Judea is renamed Syria Palaestina.",
+ s:[["45,39 48,40 55,39 60,37 60,27 54,26 48,30","p","Parthia"],[R117,"r","Roman Empire (peak)"],["34.4,31.3 34.8,32.6 35.3,33 35.9,32.6 35.6,31.2 35.1,30.8","j","Judea / Syria Palaestina"]]},
+{y:"AD 313",t:"Constantine & the Christian Empire",d:"Constantine legalizes Christianity with the Edict of Milan. Rome has pulled back from Trajan’s eastern conquests, and Judea is now called Palestine, a growing destination for Christian pilgrims. Sassanid Persia rules the east.",
+ s:[[SAS,"p","Sassanid Persia"],[R30,"r","Roman Empire (Christianity legalized)"],[JU,"j","Palestine"]]},
+{y:"AD 395",t:"The Empire Divides",d:"After Theodosius dies, the empire is permanently split. Palestine falls within the Eastern Roman (Byzantine) half, ruled from Constantinople.",
+ s:[[SAS,"p","Sassanid Persia"],[WE,"r","Western Roman Empire"],[EE,"b","Eastern Roman Empire"],[JU,"j","Palestine"]]},
+{y:"AD 476",t:"Fall of the Western Empire",d:"The last Western emperor is deposed and Germanic kingdoms take over the west. The Eastern Empire endures, and Palestine remains Christian Byzantine territory.",
+ s:[[SAS,"p","Sassanid Persia"],[WE,"k","Germanic kingdoms"],[EE,"b","Eastern Roman Empire"],[JU,"j","Palestine"]]},
+{y:"AD 565",t:"Justinian’s Reconquest",d:"Justinian retakes North Africa, Italy and part of Spain, restoring much of the Mediterranean to Roman rule. Palestine is dotted with churches and monasteries.",
+ s:[[SAS,"p","Sassanid Persia"],["5,35 7,44 13,46.5 19,45.5 21,47 28,45 28,41.5 35,42 38,41 38,38 40.5,36.5 40,34.5 38,32 36,29 34.5,27.5 33,24 25,22 24,30 12,30","b","Byzantine Empire (Justinian)"],[JU,"j","Palestine"]]},
+{y:"AD 636",t:"Arab Conquest of the Levant",d:"After the Battle of Yarmouk, Arab armies take Syria and Palestine, then Egypt and Persia. The Byzantine Empire shrinks to Anatolia, the Balkans and scattered western lands.",
+ s:[["25,31.5 34,31.3 35.7,36.5 38,38 44,38.5 48,40 55,38.5 60,37 60,20 36,20 33,22 25,22","a","Rashidun Caliphate"],["19,45.5 21,47 28,45 28,41.5 35,42 38,41 38,38 36,36.5 34,37 27.5,36.6 22,36.4 17,37.5 15,40 14,42 19,42","b","Byzantine Empire (reduced)"],[JU,"j","Jund Filastin (Palestine)"]]}
+];
+E[0].s.splice(1,1);
+function xy(p){var a=p.split(","),lo=+a[0],la=+a[1];return[(lo-5)*14.5,(47-la)*17.8]}
+function f(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}
+function sm(p){var n=p.length,d="M"+f(p[0]);for(var i=0;i<n;i++){var a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+="C"+f([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])+" "+f([c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6])+" "+f(c)}return d+"Z"}
+(function(){var m=document.getElementById("med"),n=m.getAttribute("d").match(/-?\d+/g).map(Number),p=[];for(var i=0;i<n.length;i+=2)p.push([n[i],n[i+1]]);m.setAttribute("d",sm(p))})();
+var NS="http://www.w3.org/2000/svg",eg=document.getElementById("eras"),lg=document.getElementById("labels"),svg=document.getElementById("svg"),L=[];
+function mk(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+var G=E.map(function(e,i){var g=mk("g",{"class":"era"},eg),lb=mk("g",{"class":"era"},lg);e.G=g;e.LB=lb;
+ e.s.forEach(function(s){var pts=s[0].split(" ").map(xy),big="jitfqd".indexOf(s[1])<0;
+  mk("path",{d:sm(pts),fill:C[s[1]],"fill-opacity":big?.42:.7,stroke:C[s[1]]},g);
+  if(!s[2])return;var cx=0,cy=0,mx=-1e9;pts.forEach(function(q){cx+=q[0];cy+=q[1];mx=Math.max(mx,q[0])});cx/=pts.length;cy/=pts.length;
+  var t=mk("text",{"class":"lb"},lb);t.textContent=s[2];L.push({t:t,cx:cx,cy:cy,mx:mx,big:big})})});
+(function(){var D=window.am5geodata_worldLow;if(!D)return;
+svg.querySelectorAll("rect.land,path.sea").forEach(function(n){n.remove()});
+var g=document.createElementNS(NS,"g");mk("rect",{x:-400,y:-400,width:1600,height:1300,"class":"seaR"},g);var d="";
+D.features.forEach(function(ft){var gm=ft.geometry;if(!gm)return;var P=gm.type=="Polygon"?[gm.coordinates]:gm.coordinates;
+ P.forEach(function(poly){poly.forEach(function(ring){var ok=false;for(var i=0;i<ring.length;i++){var c=ring[i];if(c[0]>-15&&c[0]<75&&c[1]>8&&c[1]<55){ok=true;break}}
+ if(!ok)return;d+="M"+ring.map(function(c){return ((c[0]-5)*14.5).toFixed(1)+","+((47-c[1])*17.8).toFixed(1)}).join("L")+"Z"})})});
+mk("path",{d:d,"class":"coast","fill-rule":"evenodd"},g);mk("path",{d:d,"class":"landR","fill-rule":"evenodd"},g);
+svg.insertBefore(g,svg.firstChild)})();
+var TR=[["Asher","35.1,33.25 35.5,33.15 35.4,32.85 35.0,32.7 34.95,32.75 35.0,33.0",150],["Naphtali","35.5,33.25 35.7,33.2 35.65,32.85 35.55,32.7 35.4,32.85 35.5,33.1",190],["Dan","35.55,33.3 35.8,33.3 35.8,33.15 35.6,33.15",120,1],["Zebulun","35.1,32.85 35.4,32.85 35.5,32.65 35.2,32.6 35.05,32.7",210],["Issachar","35.2,32.62 35.5,32.68 35.6,32.45 35.3,32.45",240],["Manasseh","34.9,32.7 35.2,32.6 35.55,32.45 35.5,32.15 35.15,32.2 34.9,32.4",275],["Ephraim","34.9,32.35 35.15,32.2 35.5,32.15 35.5,31.98 35.2,31.95 34.9,32.1",310],["Dan","34.75,32.1 34.95,32.1 34.95,31.9 34.75,31.85",120,1],["Benjamin","35.05,31.97 35.5,31.97 35.5,31.76 35.1,31.76",340],["Judah","34.6,31.76 35.1,31.76 35.5,31.76 35.5,31.45 35.2,31.45 34.6,31.5",45],["Simeon","34.4,31.5 34.6,31.5 35.2,31.45 35.2,31.0 34.6,30.9 34.4,31.2",20],["Manasseh","35.65,33.25 36.4,33.1 36.4,32.7 35.7,32.6 35.65,32.9",275],["Gad","35.55,32.55 35.9,32.55 35.9,31.95 35.6,31.95 35.55,32.25",90],["Reuben","35.55,31.9 35.85,31.9 35.8,31.3 35.55,31.3 35.5,31.55",0]];
+var TG=document.createElementNS(NS,"g");TG.style.display="none";svg.insertBefore(TG,document.getElementById("labels"));
+TR.forEach(function(t){var h=t[2];mk("path",{d:sm(t[1].split(" ").map(xy)),"class":"trp",fill:"hsla("+h+",55%,48%,.6)",stroke:"hsl("+h+",60%,32%)"},TG)});
+["35.4,31.78 35.55,31.75 35.55,31.35 35.45,31.2 35.4,31.5","35.5,32.9 35.65,32.9 35.65,32.7 35.5,32.7"].forEach(function(w){mk("path",{d:sm(w.split(" ").map(xy)),"class":"water"},TG)});
+TR.forEach(function(t){var p=t[1].split(" ").map(xy),cx=0,cy=0,mx=-1e9;p.forEach(function(q){cx+=q[0];cy+=q[1];mx=Math.max(mx,q[0])});cx/=p.length;cy/=p.length;
+ var e=mk("text",{"class":"lb","text-anchor":t[3]?"start":"middle",x:t[3]?mx+.5:cx,y:cy+.4},TG);e.textContent=t[0]});
+[["Tribal allotments (Joshua 13–19), shown regardless of era",240.4],["Levi received towns rather than a territory",285.4]].forEach(function(c){var e=mk("text",{"class":"lb","text-anchor":"start",x:403,y:c[1]},TG);e.textContent=c[0]});
+var SL=[["Mediterranean Sea",18,34.4],["Black Sea",34.5,43.5],["Caspian Sea",51,41.3],["Persian Gulf",51.5,27.6],["Red Sea",38.3,20.9]].map(function(s){var p=xy(s[1]+","+s[2]);var t=mk("text",{"class":"cl","text-anchor":"middle",x:p[0],y:p[1],"letter-spacing":"1"},document.getElementById("cities"));t.textContent=s[0];return t});
+var CT=[["Jerusalem",35.2,31.8],["Rome",12.5,41.9],["Babylon",44.4,32.5],["Nineveh",43.1,36.4],["Memphis",31.2,29.9],["Antioch",36.2,36.2],["Athens",23.7,38],["Alexandria",29.9,31.2]],CL=[];
+var cg=document.getElementById("cities");
+CT.forEach(function(c){var p=xy(c[1]+","+c[2]);mk("circle",{cx:p[0],cy:p[1],r:3,"class":"city"},cg);var t=mk("text",{"class":"cl"},cg);t.textContent=c[0];CL.push({t:t,x:p[0],y:p[1],j:c[0]=="Jerusalem"})});
+var Z=0,zb=document.getElementById("zb"),zt=document.getElementById("zt");
+function lay(){var k=Z==2?.1:Z?.15:1,fs=Z==2?1.2:11*k;svg.style.setProperty("--fs",fs+"px");svg.classList.toggle("tr",Z==2);TG.style.display=Z==2?"":"none";document.querySelectorAll("#cities circle").forEach(function(c){c.setAttribute("r",3*k)});
+ svg.setAttribute("viewBox",Z==2?"402 238 80 48":Z?"395 225 120 72":"0 0 800 480");
+ L.forEach(function(l){l.t.setAttribute("text-anchor",l.big?"middle":"start");l.t.setAttribute("x",l.big?l.cx:l.mx+4*k);l.t.setAttribute("y",l.cy+(l.big?0:3*k))});
+ CL.forEach(function(c){var left=c.j;c.t.setAttribute("text-anchor",left?"end":"start");c.t.setAttribute("x",c.x+(left?-5:5)*k);c.t.setAttribute("y",c.y+3*k);
+  c.t.style.display=Z&&!c.j&&c.x>520||Z&&c.x<395?"none":""});
+ SL.forEach(function(t){t.style.display=Z?"none":""});
+ zb.textContent=Z?"Zoom out":"Zoom to Holy Land";zt.style.display=Z?"":"none";zt.textContent=Z==2?"Back to Holy Land":"Zoom to the tribes"}
+zb.onclick=function(){Z=Z?0:1;lay()};zt.onclick=function(){Z=Z==2?1:2;lay()};
+var sl=document.getElementById("sl"),pv=document.getElementById("prev"),nx=document.getElementById("next");sl.max=E.length-1;
+function show(i){E.forEach(function(e,j){var on=j==i?"era on":"era";e.G.setAttribute("class",on);e.LB.setAttribute("class",on)});
+ var e=E[i];document.getElementById("yr").textContent=e.y;document.getElementById("ttl").textContent=e.t;document.getElementById("desc").textContent=e.d;
+ document.getElementById("leg").innerHTML=e.s.filter(function(s){return s[2]}).map(function(s){return '<li><i style="background:'+C[s[1]]+'66;border-color:'+C[s[1]]+'"></i>'+s[2]+'</li>'}).join("");
+ pv.disabled=i===0;nx.disabled=i===E.length-1}
+sl.oninput=function(){show(+sl.value)};
+pv.onclick=function(){sl.value=+sl.value-1;show(+sl.value)};
+nx.onclick=function(){sl.value=+sl.value+1;show(+sl.value)};
+["c. 1400 BC","586 BC","AD 30","AD 636"].map(function(y){return E.findIndex(function(e){return e.y==y})}).forEach(function(i,k){var s=document.createElement("span");s.textContent=E[i].y.replace("c. ","");s.style.left=(i/(E.length-1)*100)+"%";s.style.transform="translateX(-50%)";document.getElementById("ticks").appendChild(s)});
+lay();show(0);
+</script>
+</body>
+</html>
